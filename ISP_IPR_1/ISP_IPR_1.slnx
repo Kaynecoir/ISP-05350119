@@ -1,3 +1,6 @@
 <Solution>
-  <Project Path="ISP_IPR_1/ISP_IPR_1.csproj" />
+  <Folder Name="/Элементы решения/" />
+  <Project Path="ISP_IPR_1/ISP_IPR_1.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
 </Solution>

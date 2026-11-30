@@ -1,18 +1,52 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="ISP_IPR_1.MainPage">
+             x:Class="ISP_IPR_1.MainPage"
+             Title="Конвертер валют">
 
 	<ScrollView>
-		<VerticalStackLayout Padding="20" Spacing="20" VerticalOptions="Center">
-			<Label x:Name="statusLabel" Text="Готов к вычислению"
-           FontSize="22" HorizontalOptions="Center" />
-			<ProgressBar x:Name="progressBar" Progress="0" />
-			<Label x:Name="percentLabel" Text="0%" HorizontalOptions="Center" />
-			<HorizontalStackLayout Spacing="12" HorizontalOptions="Center">
-				<Button x:Name="startButton" Text="Start" Clicked="OnStartClicked" />
-				<Button x:Name="cancelButton" Text="Cancel" Clicked="OnCancelClicked" IsEnabled="False" />
+		<VerticalStackLayout Padding="20" Spacing="14">
+
+
+
+			<Label Text="Официальный курс НБ РБ" FontSize="16" FontAttributes="Bold"/>
+			<CollectionView x:Name="ratesList" HeightRequest="200">
+				<CollectionView.ItemTemplate>
+					<DataTemplate>
+						<Grid ColumnDefinitions="60,*,110" Padding="0,4">
+							<Label Grid.Column="0" Text="{Binding Cur_Abbreviation}"
+                                   FontAttributes="Bold"/>
+							<Label Grid.Column="1" Text="{Binding Cur_Name}" FontSize="13"/>
+							<Label Grid.Column="2" HorizontalTextAlignment="End" FontSize="13"
+                                   Text="{Binding Cur_OfficialRate, StringFormat='{0:F4}'}"/>
+						</Grid>
+					</DataTemplate>
+				</CollectionView.ItemTemplate>
+			</CollectionView>
+
+			<Label Text="Валюта для конвертации" FontSize="14" TextColor="Gray"/>
+			<Picker x:Name="curPicker" Title="Выберите валюту"
+                    ItemDisplayBinding="{Binding Cur_Abbreviation}"
+                    SelectedIndexChanged="OnCurrencyChanged"/>
+
+			<Label x:Name="rateLabel" FontSize="13" TextColor="Gray"/>
+
+			<Grid ColumnDefinitions="*,16,*" RowDefinitions="Auto,Auto">
+				<Label Grid.Row="0" Grid.Column="0" Text="BYN" FontAttributes="Bold"/>
+				<Label Grid.Row="0" Grid.Column="2" x:Name="curHeader" Text="—"
+                       FontAttributes="Bold"/>
+				<Entry Grid.Row="1" Grid.Column="0" x:Name="bynEntry"
+                       Keyboard="Numeric" Placeholder="0" TextChanged="OnBynChanged"/>
+				<Entry Grid.Row="1" Grid.Column="2" x:Name="forEntry"
+                       Keyboard="Numeric" Placeholder="0" TextChanged="OnForChanged"/>
+			</Grid>
+
+			<HorizontalStackLayout Spacing="12">
+				<Button Text="Обновить" Clicked="OnReloadClicked"/>
+				<Button Text="Сбросить" Clicked="OnResetClicked"/>
 			</HorizontalStackLayout>
+
+			<Label x:Name="statusLabel" Text="—" FontSize="13"/>
 		</VerticalStackLayout>
 	</ScrollView>
 </ContentPage>
