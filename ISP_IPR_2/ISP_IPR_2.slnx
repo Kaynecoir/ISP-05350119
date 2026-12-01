@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Application/Application.csproj" />
+  <Project Path="Domain/Domain.csproj" />
+  <Project Path="EfMigrationsHost/EfMigrationsHost.csproj" />
+  <Project Path="Infrastructure/Infrastructure.csproj" />
+  <Project Path="ISP_IPR_2.App/ISP_IPR_2.App.csproj" />
+</Solution>
