@@ -27,6 +27,10 @@ public static class MauiProgram
         builder.Services.AddTransient<AuthorListViewModel>();
         builder.Services.AddTransient<AuthorDetailViewModel>();
         builder.Services.AddTransient<BookEditViewModel>();
+        builder.Services.AddTransient<AuthorEditViewModel>();
+        builder.Services.AddTransient<AuthorDetailPage>();
+        builder.Services.AddTransient<BookEditPage>();
+        builder.Services.AddTransient<AuthorEditPage>();
 
 
 #if DEBUG

@@ -13,7 +13,7 @@ public partial class App : MauiApplication
 
     protected override Window CreateWindow(IActivationState? activationState)
     {
-        return new Window(new NavigationPage(new MainPage()));
+        return new Window(new AppShell());
     }
 
     protected override async void OnStart()

@@ -1,11 +1,8 @@
-<Shell
-    x:Class="ISP_IPR_2.App.AppShell"
-    xmlns:local="clr-namespace:ISP_IPR_2.App"
-    Title="ISP_IPR_2.App">
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:local="clr-namespace:ISP_IPR_2.App"
+       x:Class="ISP_IPR_2.App.AppShell">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+	<ShellContent Title="Главная" ContentTemplate="{DataTemplate local:MainPage}" Route="MainPage"/>
 
 </Shell>

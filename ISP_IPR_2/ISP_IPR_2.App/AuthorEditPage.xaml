@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ISP_IPR_2.App.AuthorEditPage"
+             Title="Редактирование автора">
+
+	<ScrollView>
+		<VerticalStackLayout Padding="20" Spacing="12">
+
+			<Label Text="ФИО" FontSize="14"/>
+			<Entry Text="{Binding FullName}" Placeholder="Введите ФИО"/>
+
+			<Label Text="Дата рождения" FontSize="14"/>
+			<DatePicker Date="{Binding BirthDate}"/>
+
+			<Label Text="Фото" FontSize="14"/>
+			<Image Source="{Binding PhotoFileName}" HeightRequest="150" Aspect="AspectFit"/>
+			<Button Text="Выбрать фото" Command="{Binding PickPhotoCommand}"/>
+
+			<Button Text="Сохранить" Command="{Binding SaveAuthorCommand}"/>
+			<Label Text="{Binding StatusMessage}" FontSize="12" TextColor="Gray"/>
+		</VerticalStackLayout>
+	</ScrollView>
+</ContentPage>
